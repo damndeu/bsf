@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Friend Day</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      font-weight: 300;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 15px 0;
+      border: none;
+      border-radius: 10px;
+      background: #1e293b;
+      color: white;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 10px;
+      background: #334155;
+      color: white;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    button:hover {
+      background: #475569;
+    }
+
+    .error {
+      color: #f87171;
+      margin-top: 10px;
+    }
+
+    .gallery {
+      width: 100%;
+      overflow: hidden;
+      margin: 30px 0;
+    }
+
+    /* Fixed Moving Train Gallery */
+    .track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      animation: scroll 30s linear infinite;
+      /* Bound the keyframe animation here */
+    }
+
+    /* Added a hover effect to pause the slider when interacting with images */
+    .track:hover {
+      animation-play-state: paused;
+    }
+
+    .photo {
+      width: 250px;
+      height: 300px;
+      border-radius: 20px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #1e293b;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Photo Grid */
+    .photo-grid {
+      width: 100%;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin: 40px auto;
+      align-items: center;
+    }
+
+    .photo-grid .photo {
+      width: 100%;
+      height: 300px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+      transition: .4s;
+    }
+
+    .photo-grid .photo:hover {
+      transform: translateY(-8px);
+    }
+
+    .center-text {
+      grid-column: 1 / 3;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .center-text h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      font-weight: 300;
+    }
+
+    .center-text p {
+      color: #cbd5e1;
+      line-height: 1.8;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    @media (max-width: 768px) {
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .center-text {
+        grid-column: auto;
+      }
+
+      .photo-grid .photo {
+        height: 260px;
+      }
+    }
+
+    /* Infinite Translation Animation Loop */
+    @keyframes scroll {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(calc(-50% - 10px));
+        /* Accounts for half the gap properties cleanly */
+      }
+    }
+
+    .gift {
+      font-size: 90px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .gift:hover {
+      transform: scale(1.1);
+    }
+
+    .message {
+      margin-top: 20px;
+      display: none;
+      max-width: 700px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .next-btn {
+      margin-top: 30px;
+    }
+
+    .final-text {
+      text-align: center;
+      max-width: 700px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    audio {
+      width: 90%;
+      max-width: 500px;
+    }
+
+    .small {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="page" id="lock1">
+    <div class="card">
+      <h1>🔒 Secret Entry</h1>
+      <p>Enter our favourite dish.</p>
+      <p class="small">(all small letters)</p>
+      <input type="password" id="pass1">
+      <button onclick="unlock1()">Unlock</button>
+      <p id="err1" class="error"></p>
+    </div>
+  </section>
+
+  <section class="page hidden" id="mainPage">
+    <h1>Happy Best Friend Day ✨</h1>
+
+    <div class="photo-grid">
+      <div class="photo photo1">
+        <img src="m1.jpeg" alt="">
+      </div>
+      <div class="photo photo2">
+        <img src="m2.jpeg" alt="">
+      </div>
+
+      <div class="center-text">
+        <h2>Happy Best Friend Day ✨</h2>
+        <p>
+          Some people become friends.
+          Some become memories.
+          And a very few become a permanent part of our story.
+        </p>
+      </div>
+
+      <div class="photo photo3">
+        <img src="m3.jpeg" alt="">
+      </div>
+      <div class="photo photo4">
+        <img src="m4.jpeg" alt="">
+      </div>
+    </div>
+
+    <div class="gift" onclick="showMessage()">🎁</div>
+    <p>(click and scroll down)</p>
+
+    <div class="message" id="giftMessage">
+      <h2>Happy Best Friend Day 🌙</h2>
+      <p>
+        yo pennumpille 💌
+
+        literally the bestestest thing that has ever happened to me 😭🤏
+
+        whenever im down, somehow you're just... there. and idk man, that's kinda the cutest thing ever. like wow,
+        imagine having a person like that??
+
+        anyways i miss you dude. like A LOT. this is actually so unfair 😭 why are you countries away from me??? who
+        approved this??
+
+        but fr, im so so so proud of you. look at you man. the choices you've made, the risks you've taken... following
+        your passion isn't easy at all and you're out here doing it anyway. that's actually crazy impressive. my boy is
+        out here winning 🥹🫵
+
+        you're genuinely my happy place. i need you. i need our random conversations. i need to annoy you. i need to eat
+        lasagna with you. yes, the lasagna part is very important.
+
+        you're one of the cutest humans i've ever known and i hope you never forget how loved you are 🤍
+
+        thank you for existing, dumbass 🫂
+
+        love you loads and loads and loads 😭❤️
+
+        ahhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
+
+        mwuah 💋✨
+      </p>
+      <button class="next-btn" onclick="gotoLock2()">
+        Next Page →
+      </button>
+    </div>
+  </section>
+
+  <section class="page hidden" id="lock2">
+    <div class="card">
+      <h1>🔒 One More Secret</h1>
+      <p>Name of the village we need to go to.(7 letters)</p>
+      <input type="password" id="pass2">
+      <button onclick="unlock2()">Unlock</button>
+      <p id="err2" class="error"></p>
+    </div>
+  </section>
+
+  <section class="page hidden" id="finalPage">
+    <h1>✨ BENZEEEENE ✨</h1>
+
+    <div class="final-text">
+      <p>to many more meetups 🥂</p>
+      <p>maybe nmda fnrdshipil nml ettom venm enn aghrahichath just onn kanan pateerunnel enn ayrikm.</p>
+
+      <p>
+        because seriously, who understands the struggle of long-distance friendship better than us? we're literally out
+        here being besties across countries. it's so unfair 😭 but somehow you've always managed to be there for me,
+        even from miles away.
+      </p>
+
+      <p>
+        and dude... you heal me more than you know. whenever life gets messy or my brain decides to be dramatic, you're
+        the one who can instantly make things feel lighter.
+      </p>
+
+      <p>
+        you're genuinely my lifeline. my comfort person. my safe space. and ahhhhh i miss you so much it's actually
+        embarrassing 😭
+      </p>
+
+      <p>
+        imyy imyy imyy imyyyyy 🫂❤️
+      </p>
+
+    </div>
+
+
+    <audio controls autoplay loop>
+      <source src="Piriyunna Koottukar.mp3" type="audio/mpeg">
+    </audio>
+    <br><br>
+
+    <div class="gallery">
+      <div class="track">
+
+        <div class="photo"><img src="m5.jpeg" alt=""></div>
+        <div class="photo"><img src="m6.jpeg" alt=""></div>
+        <div class="photo"><img src="m7.jpeg" alt=""></div>
+        <div class="photo"><img src="m8.jpeg" alt=""></div>
+        <div class="photo"><img src="m9.jpeg" alt=""></div>
+        <div class="photo"><img src="m10.jpeg" alt=""></div>
+
+
+        <div class="photo"><img src="m5.jpeg" alt=""></div>
+        <div class="photo"><img src="m6.jpeg" alt=""></div>
+        <div class="photo"><img src="m7.jpeg" alt=""></div>
+        <div class="photo"><img src="m8.jpeg" alt=""></div>
+        <div class="photo"><img src="m9.jpeg" alt=""></div>
+        <div class="photo"><img src="m10.jpeg" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function unlock1() {
+      let pass = document.getElementById("pass1").value;
+      if (pass === "lasagna") {
+        document.getElementById("lock1").classList.add("hidden");
+        document.getElementById("mainPage").classList.remove("hidden");
+      } else {
+        document.getElementById("err1").innerText = "Wrong password.";
+      }
+    }
+
+    function showMessage() {
+      document.getElementById("giftMessage").style.display = "block";
+    }
+
+    function gotoLock2() {
+      document.getElementById("mainPage").classList.add("hidden");
+      document.getElementById("lock2").classList.remove("hidden");
+    }
+
+    function unlock2() {
+      let pass = document.getElementById("pass2").value;
+      if (pass === "aurora") {
+        document.getElementById("lock2").classList.add("hidden");
+        document.getElementById("finalPage").classList.remove("hidden");
+      } else {
+        document.getElementById("err2").innerText = "Wrong password.";
+      }
+    }
+  </script>
+
+</body>
+
+</html>
